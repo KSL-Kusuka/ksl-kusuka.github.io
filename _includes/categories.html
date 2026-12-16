@@ -1,0 +1,3 @@
+{%- for category in include.post.categories -%}
+  <span class="tag{% if include.tone == 'cobalt' %} tag--cobalt{% elsif include.tone == 'orange' %} tag--orange{% endif %}">{{ category | remove: "," | strip }}</span>
+{%- endfor -%}

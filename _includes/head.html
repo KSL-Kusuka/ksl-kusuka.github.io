@@ -1,12 +1,53 @@
+{%- if page.title -%}
+  {%- assign meta_title = page.title | append: " · " | append: site.title -%}
+{%- else -%}
+  {%- assign meta_title = site.title | append: " · " | append: site.tagline -%}
+{%- endif -%}
+
+{%- if page.summary -%}
+  {%- assign meta_description = page.summary | strip_html | normalize_whitespace -%}
+{%- elsif page.description -%}
+  {%- assign meta_description = page.description | strip_html | normalize_whitespace -%}
+{%- elsif page.excerpt -%}
+  {%- assign meta_description = page.excerpt | strip_html | normalize_whitespace | truncate: 160 -%}
+{%- else -%}
+  {%- assign meta_description = site.description | strip_html | normalize_whitespace -%}
+{%- endif -%}
+
+{%- assign canonical_url = page.url | replace: 'index.html', '' | relative_url | prepend: site.url -%}
+{%- if page.image -%}
+  {%- assign social_image = page.image | relative_url | prepend: site.url -%}
+{%- else -%}
+  {%- assign social_image = '/assets/img/registrasi-2-1-1024x512.png' | relative_url | prepend: site.url -%}
+{%- endif -%}
+
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <title>{{ meta_title | escape }}</title>
+  <meta name="description" content="{{ meta_description | escape }}">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="{{ canonical_url }}">
 
-  <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl }}">
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ "/feed.xml" | prepend: site.baseurl | prepend: site.url }}">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ page.title | default: meta_title | escape }}">
+  <meta property="og:description" content="{{ meta_description | escape }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ social_image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | default: meta_title | escape }}">
+  <meta name="twitter:description" content="{{ meta_description | escape }}">
+  <meta name="twitter:image" content="{{ social_image }}">
+
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/bricolage-grotesque-latin-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/literata-latin-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </head>

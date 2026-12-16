@@ -1,23 +1,242 @@
 ---
 layout: default
+body_class: page-home
 ---
+{%- assign posts = site.posts | where_exp: "post", "post.hidden != true" -%}
+{%- assign latest = posts | first -%}
+{%- assign archive = posts | slice: 1, 100 -%}
+{%- assign image_posts = archive | where_exp: "post", "post.image != nil" -%}
+{%- assign list_posts = archive | where_exp: "post", "post.image == nil" -%}
+{%- assign lead = image_posts | first -%}
+{%- assign side_feature = image_posts | slice: 1, 1 | first -%}
+
+{%- assign latest_summary = latest.summary | default: latest.excerpt | strip_html | normalize_whitespace | truncatewords: 30 -%}
+{%- assign latest_author = latest.author | default: "Redaksi KSL Kusuka" -%}
 
 <div class="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Kelompok Studi Linux · UIN Sunan Kalijaga</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-line">Ruang belajar</span>
+          <span class="hero-line"><em>Linux</em> &amp;</span>
+          <span class="hero-line"><span class="hero-title-mark">open source.</span></span>
+        </h1>
+        <p class="hero-lead">KSL Kusuka adalah organisasi studi Linux independen di Kampus UIN Sunan Kalijaga. Tempat belajar, mengoprek, dan berbagi — dari terminal sampai tongkrongan.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="{{ '/about/' | relative_url }}">Kenalan dengan KSL <span aria-hidden="true">→</span></a>
+          <a class="btn btn--text" href="#tulisan">Baca catatan <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
 
-  <h1 class="page-heading">Posts</h1>
+      <aside class="hero-cards" aria-label="Tiga kegiatan KSL Kusuka">
+        <div class="hero-cards-head">
+          <p class="hero-cards-label">Cara kami bertemu</p>
+          <span class="hero-cards-index" aria-hidden="true">01—03</span>
+        </div>
+        <ol class="meetup-stack">
+          <li class="meetup-card meetup-card--cobalt">
+            <div class="meetup-top">
+              <span class="meetup-num">01</span>
+              <span class="meetup-kind">Belajar &amp; oprek</span>
+            </div>
+            <p class="meetup-name">SAMBEL</p>
+            <p class="meetup-full">Saturday Morning Belajar Linux</p>
+            <p class="meetup-note">Sabtu · pagi hingga malam · kampus</p>
+          </li>
+          <li class="meetup-card meetup-card--paper">
+            <div class="meetup-top">
+              <span class="meetup-num">02</span>
+              <span class="meetup-kind">Nongkrong &amp; sharing</span>
+            </div>
+            <p class="meetup-name">LONTONG</p>
+            <p class="meetup-full">Linux on Tongkrongan</p>
+            <p class="meetup-note">Ngobrol santai soal Linux</p>
+          </li>
+          <li class="meetup-card meetup-card--orange">
+            <div class="meetup-top">
+              <span class="meetup-num">03</span>
+              <span class="meetup-kind">Jalan-jalan</span>
+            </div>
+            <p class="meetup-name">DODOL</p>
+            <p class="meetup-full">Dolan-dolan Linux</p>
+            <p class="meetup-note">Sebulan sekali · di luar kampus</p>
+          </li>
+        </ol>
+      </aside>
+    </div>
+  </section>
 
-  <ul class="post-list">
-    {% for post in site.posts %}
-      <li>
-        <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+  {% if latest %}
+  <section class="latest" aria-labelledby="latest-heading">
+    <div class="container">
+      <div class="section-bar section-bar--dark">
+        <h2 class="section-kicker section-kicker--light" id="latest-heading"><span>01</span> Catatan terbaru</h2>
+        <p class="section-note">Kabar, kegiatan, dan pikiran dari komunitas.</p>
+      </div>
 
-        <h2>
-          <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-        </h2>
-      </li>
-    {% endfor %}
-  </ul>
+      <div class="latest-grid">
+        <a class="latest-media{% unless latest.image %} latest-media--empty{% endunless %}" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          {% if latest.image %}
+            <img src="{{ latest.image | relative_url }}" alt="" width="1280" height="800" fetchpriority="high">
+          {% else %}
+            <span class="media-fallback">KSL</span>
+          {% endif %}
+          <span class="latest-stamp">Terbaru</span>
+        </a>
 
-  <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></p>
+        <div class="latest-copy">
+          <div class="meta-row meta-row--light">
+            {% include categories.html post=latest tone="orange" %}
+            <time datetime="{{ latest.date | date_to_xmlschema }}">{% include date-id.html date=latest.date %}</time>
+          </div>
+          <h3 class="latest-title"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h3>
+          <p class="latest-summary">{{ latest_summary }}</p>
+          <div class="latest-foot">
+            <p class="latest-byline">Oleh <span>{{ latest_author }}</span></p>
+            <a class="btn btn--light" href="{{ latest.url | relative_url }}">Baca tulisan <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
 
+  {% if archive.size > 0 %}
+  <section class="archive" id="tulisan" aria-labelledby="archive-heading">
+    <div class="container">
+      <div class="section-bar">
+        <h2 class="section-kicker" id="archive-heading"><span>02</span> Arsip tulisan</h2>
+        <p class="section-note">{{ posts.size }} catatan · {{ posts.last.date | date: "%Y" }}—{{ posts.first.date | date: "%Y" }}</p>
+      </div>
+
+      <p class="archive-heading">Dari kegiatan, eksperimen, <em>sampai curhat.</em></p>
+
+      <div class="archive-grid">
+        {% if lead %}
+        <article class="archive-lead">
+          {%- assign lead_summary = lead.summary | default: lead.excerpt | strip_html | normalize_whitespace | truncatewords: 32 -%}
+          <a class="archive-lead-media{% unless lead.image %} archive-lead-media--empty{% endunless %}" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true">
+            {% if lead.image %}
+              <img src="{{ lead.image | relative_url }}" alt="" width="1600" height="1200" loading="lazy">
+            {% else %}
+              <span class="media-fallback">KSL</span>
+            {% endif %}
+          </a>
+          <div class="meta-row">
+            {% include categories.html post=lead tone="cobalt" %}
+            <time datetime="{{ lead.date | date_to_xmlschema }}">{% include date-id.html date=lead.date short=true %}</time>
+          </div>
+          <h3 class="archive-lead-title"><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h3>
+          <p class="archive-lead-summary">{{ lead_summary }}</p>
+          <a class="text-link" href="{{ lead.url | relative_url }}" aria-label="Baca catatan: {{ lead.title | escape }}">Baca catatan <span aria-hidden="true">→</span></a>
+        </article>
+        {% endif %}
+
+        <div class="archive-side">
+          {% if side_feature %}
+          <article class="side-feature">
+            {%- assign side_summary = side_feature.summary | default: side_feature.excerpt | strip_html | normalize_whitespace | truncatewords: 20 -%}
+            {% if side_feature.image %}
+            <a class="side-feature-media" href="{{ side_feature.url | relative_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ side_feature.image | relative_url }}" alt="" width="800" height="450" loading="lazy">
+            </a>
+            {% endif %}
+            <div class="meta-row">
+              {% include categories.html post=side_feature tone="cobalt" %}
+              <time datetime="{{ side_feature.date | date_to_xmlschema }}">{% include date-id.html date=side_feature.date short=true %}</time>
+            </div>
+            <h3 class="side-feature-title"><a href="{{ side_feature.url | relative_url }}">{{ side_feature.title }}</a></h3>
+            <p class="side-feature-summary">{{ side_summary }}</p>
+          </article>
+          {% endif %}
+
+          {% if list_posts.size > 0 %}
+          <ol class="archive-list">
+            {% for post in list_posts %}
+            <li class="archive-item">
+              <a href="{{ post.url | relative_url }}">
+                <span class="archive-item-num" aria-hidden="true">0{{ forloop.index | plus: 2 }}</span>
+                <span class="archive-item-body">
+                  <span class="archive-item-meta">
+                    {% include categories.html post=post tone="cobalt" %}
+                    <time datetime="{{ post.date | date_to_xmlschema }}">{% include date-id.html date=post.date short=true %}</time>
+                  </span>
+                  <span class="archive-item-title">{{ post.title }}</span>
+                </span>
+                <span class="archive-item-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ol>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="activities" id="kegiatan" aria-labelledby="activities-heading">
+    <div class="container">
+      <div class="activities-head">
+        <div>
+          <p class="section-kicker section-kicker--light"><span>03</span> Yang kami kerjakan</p>
+          <h2 class="activities-title" id="activities-heading">Tiga cara kami bertemu &amp; belajar.</h2>
+        </div>
+        <p class="activities-lead">Belajar bersama, berbagi masalah, dan sesekali keluar dari ruang kelas. Tidak ada yang harus sudah jago untuk ikut.</p>
+      </div>
+
+      <ol class="activity-grid">
+        <li class="activity">
+          <div class="activity-top">
+            <span class="activity-num">01</span>
+            <span class="activity-tag">Belajar</span>
+          </div>
+          <h3 class="activity-name">SAMBEL</h3>
+          <p class="activity-full">Saturday Morning Belajar Linux</p>
+          <p class="activity-desc">Belajar Linux dan oprek Linux setiap Sabtu pagi hingga malam di kampus UIN Sunan Kalijaga.</p>
+          <p class="activity-note">Sabtu · Kampus UIN Sunan Kalijaga</p>
+        </li>
+        <li class="activity">
+          <div class="activity-top">
+            <span class="activity-num">02</span>
+            <span class="activity-tag">Ngobrol</span>
+          </div>
+          <h3 class="activity-name">LONTONG</h3>
+          <p class="activity-full">Linux on Tongkrongan</p>
+          <p class="activity-desc">Nongkrong bareng sambil sharing-sharing masalah Linux. Bawa pertanyaan, bawa juga cerita.</p>
+          <p class="activity-note">Santai · Sharing sesama anggota</p>
+        </li>
+        <li class="activity">
+          <div class="activity-top">
+            <span class="activity-num">03</span>
+            <span class="activity-tag">Jalan-jalan</span>
+          </div>
+          <h3 class="activity-name">DODOL</h3>
+          <p class="activity-full">Dolan-dolan Linux</p>
+          <p class="activity-desc">Refreshing tiap bulan sekali di luar kampus. Tetap soal Linux, tapi dengan suasana yang berbeda.</p>
+          <p class="activity-note">Sebulan sekali · Di luar kampus</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-labelledby="manifesto-heading">
+    <div class="container manifesto-grid">
+      <div class="manifesto-label">
+        <h2 class="section-kicker" id="manifesto-heading"><span>04</span> Prinsip kami</h2>
+        <p class="manifesto-meta">KSL Kusuka<br>UIN Sunan Kalijaga</p>
+      </div>
+      <div class="manifesto-copy">
+        <blockquote class="manifesto-quote">
+          <p>Share More and Get More with Open Source.</p>
+        </blockquote>
+        <div class="manifesto-actions">
+          <a class="btn btn--primary" href="{{ '/about/' | relative_url }}">Kenalan lebih dekat <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="mailto:{{ site.email }}">Sapa kami lewat email</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>

@@ -3,6 +3,7 @@ layout: post
 title: "Sayembara Menulis KSL Kusuka"
 date: 2015-12-16 21:14:14 +0700
 categories: sayembara menulis
+summary: Kenapa KSL Kusuka mengadakan sayembara menulis? Catatan tentang pentingnya mendokumentasikan ilmu dan pengalaman.
 ---
 
 ### Pendahuluan

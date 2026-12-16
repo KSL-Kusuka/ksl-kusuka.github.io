@@ -3,6 +3,7 @@ layout: post
 title: ﻿nodeMCU, ESP8266 and Lua
 date: 2016-02-25 12:45:00 +0700
 categories: elektronik
+summary: Mengenal nodeMCU, ESP8266, dan Lua — microcontroller terjangkau yang ramah untuk eksperimen elektronik open hardware.
 ---
 
 

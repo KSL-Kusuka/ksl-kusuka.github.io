@@ -3,6 +3,9 @@ layout: post
 title: SEGO, Sekolah Goes OpenSource bersama KSL Kusuka, PASTi dan PT. Gameloft Indonesia
 date: 2016-01-02 13:45:00 +0700
 categories: kegiatan
+image: /assets/img/klitren2.jpg
+image_alt: Pelatihan Linux untuk guru di SD Negeri Klitren
+summary: Pendampingan GNU/Linux dan LibreOffice untuk guru SD Negeri Klitren dan SD Negeri Demangan bersama PASTi dan PT. Gameloft Indonesia.
 ---
 
 ### Pendahuluan
@@ -23,9 +26,9 @@ Anggota pendamping:
 3. Agil Mubarok
 
 ##### Foto-foto
-![Pelatihan di SD Negeri Klitren]({{ site.url }}/assets/img/klitren1.jpg "Pelatihan di SD Negeri Klitren")
+![Pelatihan di SD Negeri Klitren]({{ '/assets/img/klitren1.jpg' | relative_url }} "Pelatihan di SD Negeri Klitren")
 
-![Pelatihan di SD Negeri Klitren]({{ site.url }}/assets/img/klitren2.jpg "Pelatihan di SD Negeri Klitren")
+![Pelatihan di SD Negeri Klitren]({{ '/assets/img/klitren2.jpg' | relative_url }} "Pelatihan di SD Negeri Klitren")
 
 #### SD Negeri Demangan
 Anggota pendamping:
@@ -36,12 +39,12 @@ Anggota pendamping:
 4. M. Hudalloh
 
 ##### Foto-foto
-![Pelatihan di SD Negeri Demangan]({{ site.url }}/assets/img/demangan1.jpg "Pelatihan di SD Negeri Demangan")
+![Pelatihan di SD Negeri Demangan]({{ '/assets/img/demangan1.jpg' | relative_url }} "Pelatihan di SD Negeri Demangan")
 
-![Pelatihan di SD Negeri Demangan]({{ site.url }}/assets/img/demangan2.jpg "Pelatihan di SD Negeri Demgangan")
+![Pelatihan di SD Negeri Demangan]({{ '/assets/img/demangan2.jpg' | relative_url }} "Pelatihan di SD Negeri Demgangan")
 
-![Foto bersama Guru SD Negeri Demangan]({{ site.url }}/assets/img/demangan3.jpg "Foto bersama Guru SD Negeri Demangan")
+![Foto bersama Guru SD Negeri Demangan]({{ '/assets/img/demangan3.jpg' | relative_url }} "Foto bersama Guru SD Negeri Demangan")
 
 #### Sertifikat
 Sebagai bukti, kami sebagai 'Trainer' mendapat sertifikat masing-masing satu lembar dari pelaksana utama program CSR
-![Sertifikat]({{ site.url }}/assets/img/sertifikat-dari-gameloft.jpg "Sertifikat")
+![Sertifikat]({{ '/assets/img/sertifikat-dari-gameloft.jpg' | relative_url }} "Sertifikat")

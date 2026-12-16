@@ -1,0 +1,110 @@
+/* Syntax highlighting on dark code panels */
+.highlight {
+  color: var(--paper);
+}
+
+.highlight .c,
+.highlight .ch,
+.highlight .cd,
+.highlight .cm,
+.highlight .cpf,
+.highlight .c1,
+.highlight .cs {
+  color: #a8a296;
+  font-style: italic;
+}
+
+.highlight .cp {
+  color: #f4a587;
+}
+
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt {
+  color: #ff8157;
+  font-weight: 500;
+}
+
+.highlight .o,
+.highlight .ow {
+  color: #a9b8ff;
+}
+
+.highlight .s,
+.highlight .sa,
+.highlight .sb,
+.highlight .sc,
+.highlight .dl,
+.highlight .sd,
+.highlight .s2,
+.highlight .se,
+.highlight .sh,
+.highlight .si,
+.highlight .sx,
+.highlight .sr,
+.highlight .s1,
+.highlight .ss {
+  color: #f4d58d;
+}
+
+.highlight .m,
+.highlight .mb,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .il,
+.highlight .mo,
+.highlight .mx {
+  color: #9db1ff;
+}
+
+.highlight .na,
+.highlight .nc,
+.highlight .nf,
+.highlight .fm,
+.highlight .nn,
+.highlight .nx {
+  color: #f3efe6;
+}
+
+.highlight .nb,
+.highlight .bp,
+.highlight .no,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi,
+.highlight .nv {
+  color: #a9b8ff;
+}
+
+.highlight .nt {
+  color: #ff8157;
+}
+
+.highlight .gd {
+  color: #ff9d7d;
+}
+
+.highlight .gi {
+  color: #b8e0a0;
+}
+
+.highlight .gh,
+.highlight .gu {
+  color: #a9b8ff;
+  font-weight: 500;
+}
+
+.highlight .err {
+  color: #ff9d7d;
+  background: transparent;
+}
+
+.highlight .p,
+.highlight .punctuation {
+  color: #d7d1c3;
+}

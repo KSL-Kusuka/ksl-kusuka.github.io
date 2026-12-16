@@ -1,20 +1,12 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="{{ site.lang | default: 'id' }}">
   {% include head.html %}
-
-  <body>
-
+  {%- assign body_class = page.body_class | default: layout.body_class | default: 'page-default' -%}
+  <body class="{{ body_class }}">
     {% include header.html %}
-
-    <div class="page-content">
-      <div class="wrapper">
-        {{ content }}
-      </div>
-    </div>
-
+    <main id="konten">
+      {{ content }}
+    </main>
     {% include footer.html %}
-
   </body>
-
 </html>
