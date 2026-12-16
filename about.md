@@ -95,19 +95,5 @@ permalink: /about/
         <span class="connect-arrow" aria-hidden="true">↗</span>
       </a>
     </li>
-    <li>
-      <a href="mailto:sendzation@gmail.com">
-        <span class="connect-label">Email</span>
-        <span class="connect-handle">sendzation@gmail.com</span>
-        <span class="connect-arrow" aria-hidden="true">→</span>
-      </a>
-    </li>
-    <li>
-      <a href="http://ksl-u.in/" rel="noopener">
-        <span class="connect-label">Situs lama</span>
-        <span class="connect-handle">ksl-u.in</span>
-        <span class="connect-arrow" aria-hidden="true">↗</span>
-      </a>
-    </li>
   </ul>
 </section>
